@@ -1,0 +1,14 @@
+services:
+  records-portal:
+    build: .
+    image: black-october/ghost-in-the-template:1.0.0
+    ports:
+      - "8086:8080"
+    environment:
+      # Local end-to-end test value. The Adwa platform overrides FLAG with the
+      # per-player HMAC flag at runtime.
+      - FLAG=AdwaCTF{local_test_flag}
+    networks: [chall]
+networks:
+  chall:
+    driver: bridge
